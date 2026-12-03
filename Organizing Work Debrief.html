@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizing Work Debrief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday learning: a calm, practical workshop tool for leaders
+   IDEA the facilitator's case cards laid on a meeting table, three chairs around each case
+   PICTURE the case menu itself, then each case with its three coloured voices side by side
+   COLOUR white / near-black ground, cobalt house band; HR green, reps orange, management cobalt
+   TYPE Archivo 800 display + Inter text
+   LAYOUT laptop: band, theme filters, card grid in 3 columns; case: scenario, 3 voices in a row, options, feedback. phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101218);--ink:light-dark(#15171c,#eceef3);--soft:light-dark(#5b6170,#a3a9b8);--card:light-dark(#f4f5f8,#191c24);--line:light-dark(#dfe2e8,#2a2e39);--band:light-dark(#2445c9,#1a2f8f);--hr:light-dark(#0f8a6d,#3cc49f);--rep:light-dark(#d1501f,#ff8a5c);--mg:light-dark(#2445c9,#7f9bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--band);color:#fff}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:16ch}
+header p{max-width:62ch;margin:14px 0 0;color:#e3e8ff}
+.parties{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pt{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:99px;padding:6px 14px 6px 6px;font-weight:500;font-size:15px}
+.pt i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer;color:inherit}
+.chip{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.main{background:var(--band);border-color:var(--band);color:#fff}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--rep);outline-offset:2px}
+.prog{color:var(--soft);font-size:15px}
+.group{margin-bottom:30px}
+.group h2{font-size:22px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.case{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:150px;transition:transform .15s}
+.case:hover{transform:translateY(-2px);border-color:var(--soft)}
+.case .n{font-size:13px;color:var(--soft);font-weight:600}
+.case h3{font-size:19px}
+.case p{margin:0;color:var(--soft);font-size:15px}
+.case .done{margin-top:auto;font-size:13px;font-weight:600;color:var(--hr)}
+.back{background:none;border:0;padding:10px 0;min-height:44px;font-weight:600;color:var(--soft)}
+.scene{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start;margin:8px 0 28px}
+.scene h2{font-size:clamp(30px,4vw,44px)}
+.scene .q{font-size:19px;margin:12px 0 0;font-weight:500}
+.scene .txt{margin:0;font-size:17px}
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.v{border-radius:14px;background:var(--card);border-top:6px solid var(--c);padding:18px}
+.v .who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.v .who i{width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:600;flex:none}
+.v .who b{display:block;line-height:1.2}.v .who span{font-size:13px;color:var(--soft)}
+.v blockquote{margin:0 0 12px;font-size:16px;font-weight:500}
+.v ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+.ask h3{font-size:26px;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-height:44px}
+.opt .k{width:40px;height:40px;border-radius:10px;background:var(--card);display:grid;place-items:center;font-weight:700;font-family:Archivo,sans-serif}
+.opt[aria-pressed=true]{border-color:var(--band);box-shadow:0 0 0 2px var(--band) inset}
+.opt[aria-pressed=true] .k{background:var(--band);color:#fff}
+.own{margin-top:10px;padding:14px;border:1px dashed var(--line);border-radius:12px}
+.own label{font-weight:600;display:block;margin-bottom:6px}
+textarea,select{width:100%;font:16px/1.5 Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.row select{width:auto;min-height:44px}
+.fb{margin-top:28px;border-radius:16px;background:var(--card);padding:clamp(18px,3vw,30px)}
+.fb h3{font-size:24px;margin-bottom:6px}
+.meter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0 4px}
+.meter span{height:12px;border-radius:3px;background:var(--line)}
+.meter span.on{background:var(--m)}
+.ml{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+.two h4,.react h4,.note h4{margin:0 0 4px;font-size:15px}
+.two p,.note p{margin:0}
+.react{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 18px}
+.react div{background:var(--bg);border-radius:10px;padding:12px;border-left:4px solid var(--c);font-size:15px}
+.react b{display:block;font-size:13px;color:var(--c)}
+.note{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.check{margin:8px 0 0;padding-left:20px}
+.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.box{border-radius:14px;padding:18px;border:1px solid var(--line)}
+.box h4{margin:0 0 6px;font-size:17px;font-family:Archivo,sans-serif}
+.box.tw{background:var(--rep);color:#fff;border:0}
+.box.tw p{margin:0 0 10px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sum h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+.tally{display:grid;gap:8px;margin:18px 0 26px;max-width:720px}
+.tr{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:10px;align-items:center}
+.tr .b{height:18px;border-radius:4px;background:var(--band)}
+.tr .t{background:var(--line);border-radius:4px}
+.tr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.list{display:grid;gap:10px;margin-bottom:24px}
+.li{background:var(--card);border-radius:12px;padding:14px 16px}
+.li b{display:block}
+.li span{color:var(--soft);font-size:15px}
+.empty{color:var(--soft)}
+.small{font-size:13px;color:var(--soft)}
+.disc{margin-top:40px;border-top:1px solid var(--line);padding-top:28px}
+.disc h3{font-size:26px;margin-bottom:6px}
+.disc>p{margin:0;max-width:70ch;color:var(--soft)}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.role{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:500;text-align:left}
+.role i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.role[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.role:disabled{opacity:.5;cursor:default}
+.chat{background:var(--card);border-radius:16px;padding:clamp(14px,2.5vw,22px)}
+.log{display:grid;gap:10px;max-height:540px;overflow-y:auto;padding:2px}
+.log:empty{display:none}
+.msg{max-width:88%;padding:12px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{justify-self:end;background:var(--band);color:#fff}
+.msg.ai{justify-self:start;background:var(--bg);border-left:4px solid var(--c)}
+.msg.coach{border-left-color:var(--ink)}
+.msg b{display:block;font-size:13px;color:var(--c);margin-bottom:2px}
+.msg.coach b{color:var(--ink)}
+.starters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.starters button{min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:15px;text-align:left}
+.send{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.send textarea{min-height:60px}
+.chat .row{margin-top:12px}
+.dnote{margin-top:10px}
+@media(max-width:860px){.scene{grid-template-columns:1fr}.voices,.react{grid-template-columns:1fr}}
+@media(max-width:600px){.two,.next{grid-template-columns:1fr}.tr{grid-template-columns:5.5em minmax(0,1fr) 2em}}
+@media(prefers-reduced-motion:reduce){.case{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Organizing work: conflict debrief</h1>
+    <p>Choose a situation from the simulation. Hear how HR, the employee representatives and management see it, decide how you would handle it, and get feedback on your approach. Then discuss it with one of the parties, played by Claude.</p>
+    <div class="parties">
+      <span class="pt"><i style="background:var(--hr)">HR</i>HR</span>
+      <span class="pt"><i style="background:var(--rep)">ER</i>Employee representatives</span>
+      <span class="pt"><i style="background:var(--mg);outline:2px solid #fff">M</i>Management</span>
+    </div>
+  </div>
+</header>
+<main class="band"><div class="wrap" id="app"></div></main>
+
+<script>
+{
+const P={hr:['HR','var(--hr)'],rep:['Employee representative','var(--rep)'],mg:['Management','var(--mg)']};
+const TH={t:'Transparency',a:'Agile vs. traditional ways of working',h:'Hierarchy',c:'When the themes collide'};
+const ST={Involve:'You bring the parties in and build solutions together. Strength: ownership and trust. Watch out: speed, and daring to decide when involvement has run its course.',Decide:'You act quickly and give clear direction. Strength: clarity and momentum. Watch out: people may feel overruled, and you may miss important information.',Escalate:'You move problems to the level where they can be solved. Strength: you use the system. Watch out: handing away your own leadership role.',Trial:'You test before committing. Strength: learning with low risk. Watch out: evaluations must actually happen, or trials become permanent by accident.',Avoid:'You keep the peace in the short term. Watch out: conflicts about how work is organized tend to grow when left alone.'};
+const CHECK=['Did you show that you understand the interests behind each side’s position?','Did you involve the employee representatives early enough?','Is it clear who decides, and when?','Do you communicate what you know, what you don’t know, and when people will hear more?','Is there a follow-up or evaluation point?'];
+
+// [id, theme, title, employee question, scenario, voices{hr,rep,mg:[name,say,[interests]]}, options[[style,text,effect -2..2,good,risk,[hr,rep,mg]]], formal, tip, reflect, twist]
+const S=[
+['s1','t','“Why weren’t we told?”','“Is it true our unit is being merged, and why do we hear it in the corridor?”',
+'Lena in customer service heard over coffee that her unit may be merged with sales in the spring. By lunch the whole team is talking about it. Management has discussed options for two months but says nothing is decided. Team members now ask you whether their jobs are safe, and two have stopped volunteering for new tasks.',
+{hr:['Maria, HR advisor','Rumours are worse than facts. We must inform as early as we can, and changes that affect jobs come with formal requirements.',['Following rules on information and consultation','Preventing sick leave and resignations','One consistent message']],
+rep:['Tor, union representative','We should have been involved before the rumours started. People feel decisions are made behind their backs.',['Early involvement','Job security','Trust in management']],
+mg:['Jonas, director','We can’t announce options that may never happen. That creates more anxiety, not less.',['Room to explore options','Avoiding premature promises','Protecting sensitive plans']]},
+[['Avoid','Tell the team you know nothing and that they must wait for official information.',2,'You avoid saying anything wrong.','“I know nothing” is rarely believed, and the information vacuum fills with more rumours.',['Worried about the climate','Sees it as proof of secrecy','Relieved, for now']],
+['Escalate','Go to your director the same day, describe the situation and ask for an agreed message and a date for official information.',-1,'You put the problem where it can be solved and show the team you take it seriously.','If the director stalls, you are left with nothing to tell the team.',['Supportive','Wants to be included too','Feels pressure, but sees the point']],
+['Involve','Hold a team meeting: share what you can (options are being explored, nothing is decided, when they will know more) and invite the union rep to a meeting with management.',-2,'Honest about uncertainty, and brings the representatives in early.','You need management’s backing for what you share. Agree on it first.',['Positive','Feels taken seriously','Accepts if the message was agreed']],
+['Decide','Tell the team everything you have heard in management meetings so they get the full picture.',1,'Feels honest and open in the moment.','Breaks confidence, may spread wrong information and damages trust with your own manager.',['Concerned about the process','Wants it confirmed formally','Loses trust in you']]],
+'Changes that affect jobs usually require early information and consultation with employee representatives. Check the collective agreement.',
+'Say what you know, what you don’t know, and when they will hear more. Then keep that date.',
+'How quickly does information about change reach employees in your organization, and through which channels?',
+'The next day a local newspaper calls Tor and asks about “planned job cuts”. He demands an emergency meeting with management today.'],
+
+['s2','t','Open information vs. confidentiality','“If we are supposed to take responsibility, why can’t we see the budget and priorities?”',
+'After a tough budget round, employees in the IT department want access to the department budget, the priority list and the minutes from leadership meetings. Ahmed, a senior developer, says: “If we are supposed to work agile and take responsibility, we need the same information as you.” The department head fears endless debates about every decision.',
+{hr:['Maria, HR advisor','Openness builds trust, but some information is personal or commercially sensitive. We need clear rules for what is shared and why.',['Privacy and data protection','Same practice across departments','Clear guidelines']],
+rep:['Tor, union representative','Employees can’t take responsibility for priorities they can’t see. Openness should be the default, not the exception.',['Real influence','Insight into decisions that affect workload','Being treated as adults']],
+mg:['Kari, head of IT','If every budget line becomes a discussion, we’ll never decide anything. Someone has to own the decisions.',['Decision speed','Clear accountability','Protecting sensitive information']]},
+[['Decide','Keep things as they are: leadership shares decisions, not the underlying material.',1,'Predictable and quick.','Signals mistrust. The conflict keeps simmering and spreads to other topics.',['Neutral','Disappointed','Satisfied']],
+['Involve','Agree with the team and the rep on what is open by default (budget overview, priorities, reasons for decisions), what stays confidential (personnel, contracts), and why.',-2,'Turns a fight about principles into concrete, shared rules.','Takes time, and you need management’s mandate for what can be opened.',['Positive: clear rules','Positive: real influence','Accepts if limits are respected']],
+['Trial','Open the priority list and a budget summary for three months, then evaluate together whether it helped.',-1,'Low risk and builds experience on both sides.','The evaluation must actually happen, with criteria agreed in advance.',['Positive','Cautiously positive','Can live with it']],
+['Decide','Share everything, including leadership minutes, to show you have nothing to hide.',0,'A strong signal of openness.','May expose personal data, and overrules your management colleagues without agreement.',['Alarmed about privacy','Pleased','Feels bypassed']]],
+'Personal data and some business information must be protected. Clarify openness policies with HR before changing practice.',
+'Explain why something stays closed. People accept limits better when they understand the reason.',
+'What information do your employees need to make good decisions on their own, and do they get it?',
+'A team member finds a salary overview in a shared folder that was opened by mistake. It is already circulating.'],
+
+['s3','t','Visibility or surveillance?','“Now my manager counts my tasks instead of trusting me.”',
+'To improve coordination, the department introduced a digital task board where everyone’s tasks, status and time spent are visible. Sofie loves finally seeing what others do. Per, with 25 years in the company, feels watched. His part of the team updates the board less and less.',
+{hr:['Maria, HR advisor','Tools that track individuals must be introduced carefully. Control measures have legal requirements, and the working environment is affected.',['Lawful, proportionate control','Wellbeing','Avoiding a split in the team']],
+rep:['Tor, union representative','We were not consulted. Making work visible is one thing; measuring individuals is something else.',['Consultation before control measures','Protection against surveillance','Trust']],
+mg:['Kari, department head','We need an overview to prioritise and see bottlenecks. This is about coordination, not control.',['Overview','Coordination','Return on the investment']]},
+[['Decide','Require everyone to update the board daily. It is part of the job.',2,'Clear expectations.','Confirms the fear of surveillance and may breach rules on control measures.',['Concerned','Will raise it formally','Satisfied short term']],
+['Involve','Hold a meeting where both groups explain what the board gives and costs them, and agree what is shown at team level and what will not be used for individual follow-up.',-2,'Both experiences are taken seriously, and the purpose becomes explicit.','Requires that management actually accepts limits on use.',['Positive','Positive','Accepts if overview is kept']],
+['Trial','Change the board to show team tasks and bottlenecks only, without time per person, and evaluate after six weeks.',-1,'Removes the most sensitive element quickly.','Those who liked the detail may feel something was taken away.',['Positive','Positive','Somewhat sceptical']],
+['Avoid','Let those who want to use it, use it, and stop following up.',1,'No open conflict right now.','Splits the team into two camps and wastes the tool.',['Worried about the split','Unresolved','Frustrated']]],
+'Measures that monitor employees normally require discussion with employee representatives beforehand and must be proportionate.',
+'Be explicit about what the data will not be used for.',
+'Where in your workplace could openness be experienced as control?',
+'Per discovers that his manager used figures from the board in his performance review.'],
+
+['s4','a','“Let us work agile”','“We’re asked to be innovative, but not allowed to work the way innovation requires.”',
+'The digital services team, led by Emma, wants to work in two-week sprints and set priorities together with users. Their department head requires a detailed annual plan with fixed milestones and monthly reports. The team feels slowed down. The department head thinks the team wants to avoid accountability.',
+{hr:['Maria, HR advisor','Ways of working should support both wellbeing and results. Different practices across teams must also be fair.',['Consistency','Keeping skilled staff','Clear roles']],
+rep:['Tor, union representative','Control over your own work is good for health and motivation. The team should be heard.',['Influence over own work','Less frustration','Sustainable workload']],
+mg:['Rune, department head','I report to the board on plans and budgets. I can’t tell them “we’ll see in two weeks”.',['Predictability','Accountability upward','Risk control']]},
+[['Decide','Back the department head: the annual plan applies to everyone.',1,'Clear and consistent.','The team loses motivation, and you may lose your best people.',['Neutral','Disappointed','Satisfied']],
+['Trial','Propose a six-month pilot: the team works in sprints within agreed goals and budget, and delivers a short monthly status in the format management needs.',-2,'Meets both needs: freedom for the team, predictability upward.','Must define in advance what success looks like.',['Positive','Positive','Willing to try']],
+['Escalate','Take the conflict to the director and ask them to decide.',0,'You get a decision.','Someone loses, and the decision is made far from the work.',['Neutral','Mixed','Feels bypassed']],
+['Avoid','Let the team work agile informally without telling the department head.',2,'The team gets what it wants, for now.','When discovered, trust collapses in every direction.',['Concerned','Short-term happy','Feels deceived']]],
+'Major changes in working arrangements may require consultation. A pilot is usually easier to agree on.',
+'Translate between the two languages: “sprints” for the team, “milestones and risk” for management.',
+'Where does your organization need predictability, and where does it need room to experiment?',
+'Three months into the pilot, a sprint fails and an important delivery is late. The department head wants to end the pilot.'],
+
+['s5','a','Two speeds','“Why does a simple change take four weeks in finance?”',
+'The product team works agile and needs quick changes from finance. Finance requires a formal request form and four weeks’ processing. The product team calls finance “the bottleneck”; finance calls the product team “chaotic and unprepared”. A joint meeting ended with raised voices. As head of the area, both leaders expect you to take their side.',
+{hr:['Maria, HR advisor','When teams start labelling each other, the conflict is becoming personal. We must act before it escalates further.',['Preventing escalation','Good cooperation','Fair treatment']],
+rep:['Tor, union representative','Both groups are under pressure. Neither should be blamed for working the way they were told to.',['Protecting members on both sides','Workload','Respect']],
+mg:['Anne, area director','Customers don’t care which department is slow. Deliveries need to flow.',['Flow','Efficiency','One organization']]},
+[['Decide','Order finance to handle product team requests within one week.',1,'Fast and clear.','Finance feels overruled, and quality and controls may suffer.',['Concerned about finance staff','Finance members upset','Pleased with speed']],
+['Involve','Bring both leaders and a few employees together to map the real process end to end, and agree on how to handle urgent and normal requests.',-2,'Moves the conflict from people to process, with shared ownership.','Takes some weeks. Make sure there is a quick fix in the meantime.',['Positive','Positive','Accepts if it is quick']],
+['Avoid','Tell the two leaders to sort it out between themselves.',1,'Respects their autonomy.','They have already failed once, so the conflict will likely grow.',['Worried','Frustrated','Impatient']],
+['Trial','Place a finance contact in the product team’s planning meetings for two months, then evaluate.',-1,'Builds understanding and early warning.','Adds load on finance unless something else is removed.',['Positive','Asks about workload','Positive']]],
+'Changes to tasks and workload should be discussed with those affected and their representatives.',
+'Talk about the process, not the people. Stop labels like “bottleneck” and “chaotic”.',
+'Where do teams with different working rhythms meet in your organization, and who owns that interface?',
+'An email in which a product team member calls finance “dinosaurs” is forwarded to the whole finance department.'],
+
+['s6','a','Agile fatigue','“We have more meetings, but the real decisions are still made above us.”',
+'A year ago top management introduced agile methods across the organization. Hanne, an experienced case officer, says: “We have stand-ups, retros and planning meetings, but the real decisions are still made above us.” Several in your team agree, and sick leave has risen slightly. Top management sees agile as a key strategy and expects enthusiasm.',
+{hr:['Maria, HR advisor','Rising sick leave is a signal we must take seriously. Change fatigue is a real risk to the working environment.',['Health','Preventing stress','A change that succeeds']],
+rep:['Tor, union representative','Agile was sold as more influence. If that isn’t real, people feel cheated.',['Real influence','Fewer meetings','Honesty about the change']],
+mg:['Bjørn, your manager','Agile is our strategy. We can’t go back, but we can get better at it.',['Strategy succeeds','Avoiding cynicism','Learning']]},
+[['Decide','Explain that agile is the strategy and the team must give it more time.',1,'Loyal to the strategy.','Confirms that the team’s experience doesn’t count, and cynicism grows.',['Worried about sick leave','Frustrated','Satisfied']],
+['Involve','Run a retro on the way of working itself: keep what gives value, cut rituals that don’t, and take the feedback on decision authority upward.',-2,'Makes agile methods serve the work, and gives real influence.','Some issues, like decision authority, are outside your control. Be honest about that.',['Positive','Positive','Positive if framed as improvement']],
+['Escalate','Bring the feedback and sick leave figures to your manager and ask what decision authority the teams actually have.',-1,'Addresses the root cause upward.','The team won’t notice anything unless you report back.',['Supportive','Positive','Somewhat defensive']],
+['Avoid','Quietly drop most of the meetings in your team without telling anyone.',1,'Immediate relief.','Undermines the strategy without dialogue, and the real issue remains.',['Unaware','Short-term happy','Feels undermined if found out']]],
+'Rising sick leave and workload should be followed up in the systematic working environment work.',
+'Don’t defend the method. Ask what problem it was meant to solve, and whether it does.',
+'Which routines in your workplace have survived even though nobody remembers why they were introduced?',
+'Top management announces an organization-wide “agile maturity survey” with team scores. Hanne’s team expects the worst.'],
+
+['s7','h','Too many levels','“Why do we need three signatures for a small purchase?”',
+'In operations, buying a small piece of equipment must be approved by the team leader, the department head and the director. It usually takes three weeks. Frustrated employees have started buying things privately and claiming expenses afterwards, or borrowing equipment from other departments without asking. The controller has noticed irregularities.',
+{hr:['Maria, HR advisor','Workarounds show that the system doesn’t fit reality. But rule-breaking must also be handled fairly and consistently.',['Consistent rules','No unfair sanctions','Trust']],
+rep:['Tor, union representative','People are trying to do their jobs. Don’t punish them for a system that doesn’t work.',['Protecting members','Less bureaucracy','Trust']],
+mg:['Jonas, director','Approval levels exist for control and accountability. Not everyone can spend money as they like.',['Financial control','Compliance','Clear authority']]},
+[['Decide','Remind everyone of the rules and say further breaches will have consequences.',1,'Restores control quickly.','Treats the symptom; workarounds will go underground.',['Wants consistent handling','Defensive','Satisfied']],
+['Escalate','Propose to the director that small purchases be delegated to team leaders, with a clear limit and simple reporting.',-1,'Fixes the system at the right level.','Employees aren’t involved, so the proposal may miss other bottlenecks.',['Positive','Positive','Open if control is kept']],
+['Involve','Map with the team and the rep which decisions are delayed and why, and use it as the basis for a proposal on new decision authority.',-2,'Builds a solid case and shared ownership.','Must still address the breaches that have already happened.',['Positive','Positive','Interested in the data']],
+['Avoid','Turn a blind eye to the workarounds, since they solve the problem.',1,'Work gets done.','You become complicit, and the risk grows.',['Concerned','Short-term relieved','Will hold you responsible']]],
+'Changes in financial authority follow internal delegation rules. Breaches should be handled consistently.',
+'Separate the two conversations: how we fix the system, and how we handle what has already happened.',
+'Which decisions in your organization are made at a higher level than necessary?',
+'Internal audit reports that one employee was reimbursed for equipment that cannot be found.'],
+
+['s8','h','Bypassing the line','“Should we all just go straight to the CEO now?”',
+'Mats, a young and ambitious analyst in your team, developed an idea for a new customer portal. Instead of discussing it with you, he presented it to the CEO at an open breakfast meeting. The CEO loved it and told him to “just get going”. You feel undermined, and others in the team ask whether they should also go straight to the top.',
+{hr:['Maria, HR advisor','Initiative should be encouraged, but roles and communication lines must be clear for everyone.',['Clear roles','Keeping talent','Fairness in the team']],
+rep:['Tor, union representative','Employees must be able to raise ideas freely without risk. Openness upward is healthy.',['Freedom of expression','No reprisals','Equal opportunities']],
+mg:['Eva, CEO','I want ideas to reach me. If the line stops good ideas, that’s the line’s problem.',['Innovation','Speed','Ideas that don’t get stuck']]},
+[['Decide','Tell Mats clearly that in future all ideas must go through you.',1,'Clarifies the line.','Can feel like a reprisal and makes you look like a bottleneck.',['Cautious','Alert to reprisal','Disapproving']],
+['Involve','Talk with Mats about what happened and why, acknowledge the idea and agree how to work on it together. Then talk with the CEO about follow-up without undermining the team’s priorities.',-2,'Keeps Mats motivated and restores your role without punishment.','Requires you to set your own pride aside.',['Positive','Positive','Positive']],
+['Escalate','Complain to the CEO that she undermined your role.',1,'Raises a real issue.','Comes across as defensive and puts you against the CEO.',['Uneasy','Neutral','Irritated']],
+['Avoid','Say nothing and let Mats and the CEO run with it.',1,'No confrontation.','Your role erodes, and the team learns that the line doesn’t matter.',['Worried about roles','Neutral','Unaware']]],
+'Employees have a right to express ideas and criticism. Avoid anything that could be seen as a reprisal.',
+'Ask Mats why he went straight to the top. The answer may say something about your own accessibility.',
+'How easy is it for your employees to get ideas heard, through you or past you?',
+'Mats’ project needs two of your team members half-time, and the CEO has already promised it in three months.'],
+
+['s9','h','Flat structure, unclear roles','“Who actually decides here now?”',
+'Six months ago the team leader level was removed to make the department flatter and faster. Now nobody knows who decides on holidays, priorities or conflicts between colleagues. Ingrid, the most experienced employee, has taken on an informal leadership role, which some appreciate and others resent. Two colleagues have had an unresolved conflict for weeks.',
+{hr:['Maria, HR advisor','Someone must have formal responsibility for personnel matters, holidays and the working environment. That can’t be informal.',['Clear personnel responsibility','Legal obligations','Handling conflict']],
+rep:['Tor, union representative','We were promised more influence, not colleagues leading each other without a mandate or pay.',['Fair roles and pay','Clarity','Protecting Ingrid and others']],
+mg:['Jonas, director','We don’t want the old hierarchy back. Teams must learn to take responsibility.',['Keeping a flat structure','Speed','Ownership']]},
+[['Decide','Formally appoint Ingrid as team leader.',0,'Quick clarity.','Skips the process, may cause resentment and quietly brings back the hierarchy.',['Asks about process','Asks about pay and the process','Unhappy about going back']],
+['Involve','Clarify with the team and the rep which decisions the team owns, which belong to you as manager and which roles with a mandate are needed. Write it down.',-2,'Flat but clear: decision rights become visible.','Takes time while the conflict is still open. Handle that in parallel.',['Positive','Positive','Positive']],
+['Decide','Handle the conflict between the two colleagues yourself now, and deal with the structure later.',-1,'Takes employer responsibility where it is urgent.','The structural problem will create the next conflict.',['Positive','Positive','Neutral']],
+['Avoid','Tell the team they are self-managing and must sort it out themselves.',2,'Consistent with the flat model on paper.','Leaves people alone with problems that are the employer’s responsibility.',['Alarmed','Will raise it formally','Satisfied short term']]],
+'Responsibility for the working environment, holidays and conflict handling can’t be delegated away informally. Changes to roles may affect pay and agreements.',
+'Flat doesn’t mean unclear. Make decision rights visible.',
+'In your team, who actually decides, and does everyone know?',
+'Ingrid says she is burnt out and will step back from all coordination from Monday.'],
+
+['s10','c','The leader in the middle','“Whose side are you actually on?”',
+'Your team wants more openness about plans and to work in self-organized, agile ways. Your own manager, Bjørn, expects you to keep plans confidential until approved, report everything through the line and keep the team “on track”. In a team meeting, an employee asks you directly whose side you are on. You meet Bjørn in a week.',
+{hr:['Maria, HR advisor','Middle managers carry a heavy load in change. They need support and clear expectations from both sides.',['Support for managers','Managing stress','Consistent leadership']],
+rep:['Tor, union representative','The team needs a leader who represents them upward, not just a messenger from the top.',['Being represented','Influence','Trust']],
+mg:['Bjørn, your manager','I need managers who are loyal to decisions once they’re made. Discussion is fine before, not after.',['Loyalty','Execution','Predictability']]},
+[['Decide','Tell the team you are on management’s side and that decisions must be followed.',1,'Clear about loyalty upward.','The team stops bringing concerns to you.',['Neutral','Disappointed','Satisfied']],
+['Involve','Be honest about your role: you represent the team upward and you implement decisions. Collect their concrete proposals and take them to Bjørn with your own assessment.',-2,'Honest about the dual role, and makes you a real bridge.','You must report back on what happened to their proposals.',['Positive','Positive','Accepts it']],
+['Avoid','Agree with the team in the team meeting and with Bjørn in his meeting.',2,'Nobody is upset today.','When it comes out, both sides lose trust in you.',['Concerned','Feels betrayed later','Feels betrayed later']],
+['Escalate','Ask Bjørn and the team to meet directly, without you.',0,'Direct dialogue.','You step out of your own leadership role.',['Wonders where you are','Mixed','Wonders why you aren’t handling it']]],
+'No specific rules apply here, but employees and their representatives have a right to information about changes that affect them.',
+'Be open about your dual role. Loyalty to decisions and loyalty to the team are not opposites if you are honest about both.',
+'When were you last caught in the middle, and what did you do?',
+'Bjørn tells you in confidence that the team will lose two positions, and asks you not to say anything yet.'],
+
+['s11','c','Culture clash after a merger','“Why should we work their way?”',
+'Two units have merged into one department, which you now lead. Unit A was small, open and flat: everyone saw everything and decisions were made in the corridor. Unit B was large, formal and hierarchical, with clear procedures and written decisions. Three months on, people still sit in their old groups at lunch. A calls B “slow and bureaucratic”; B calls A “unprofessional and messy”.',
+{hr:['Maria, HR advisor','Mergers are a risk to the working environment. We must build a shared culture deliberately, not hope it happens.',['Integration','Preventing conflict and turnover','Equal treatment']],
+rep:['Tor, union representative','Nobody should feel their way of working is being erased. Both groups must be heard.',['Fairness between groups','Respect','Involvement']],
+mg:['Jonas, director','We merged to get the best of both. Right now we have the worst of both.',['Synergies','One department','Results']]},
+[['Decide','Choose the model that works best (B’s procedures) and introduce it for everyone.',1,'Clarity and one way of working.','Unit A feels absorbed, and you lose what worked there.',['Concerned about A','Unit A members upset','Satisfied']],
+['Involve','Run workshops where mixed groups identify what to keep from each culture, and agree on shared ways of working for concrete topics such as meetings, decisions and information.',-2,'Both groups are respected and build something new together.','Needs follow-through. Workshops without decisions breed cynicism.',['Positive','Positive','Positive if it leads to decisions']],
+['Trial','Create mixed teams on concrete projects so people get to know each other through the work.',-1,'Builds relationships through real work.','Underlying disagreements about how decisions are made remain.',['Positive','Positive','Positive']],
+['Avoid','Give it time; cultures merge by themselves.',1,'No forced change.','Camps tend to harden, not soften.',['Worried','Concerned','Impatient']]],
+'Changes to working arrangements after a merger may require continued consultation with employee representatives.',
+'Name the differences openly and respectfully. What isn’t said in meetings will be said at lunch.',
+'Which unwritten rules in your workplace would a newcomer need to learn?',
+'A key employee from Unit A resigns and writes in her exit interview: “This is no longer my workplace.”']
+];
+
+const AFF={s1:['Lena','team member in customer service'],s2:['Ahmed','senior developer'],s3:['Per','employee with 25 years in the company'],s4:['Emma','team lead in digital services'],s5:['Sindre','developer in the product team'],s6:['Hanne','experienced case officer'],s7:['Lars','technician in operations'],s8:['Mats','analyst in your team'],s9:['Ingrid','most experienced employee in the team'],s10:['Nora','member of your team'],s11:['Siri','employee from Unit A']};
+const sp=(window.claude&&window.claude.use)?window.claude.use('sample').catch(()=>null):Promise.resolve(null);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state={filter:'all',done:{}};
+try{const d=JSON.parse(localStorage.getItem('owdebrief')||'null');if(d&&d.done)state.done=d.done}catch(e){}
+const save=()=>{try{localStorage.setItem('owdebrief',JSON.stringify({done:state.done}))}catch(e){}};
+const app=document.getElementById('app');
+
+function menu(){
+  const n=Object.keys(state.done).length;
+  const chips=[['all','All']].concat(Object.entries(TH).map(([k,v])=>[k,v.split(' ')[0]==='When'?'Collisions':v.split(' ')[0]]));
+  const groups=Object.entries(TH).filter(([k])=>state.filter==='all'||state.filter===k).map(([k,v])=>`
+    <section class="group"><h2>${v}</h2><div class="grid">${S.filter(s=>s[1]===k).map(s=>{const i=S.indexOf(s)+1,d=state.done[s[0]];return `
+      <button class="case" data-go="${s[0]}"><span class="n">Situation ${i}</span><h3>${s[2]}</h3><p>${s[3]}</p>${d?`<span class="done">Done: ${esc(d.style)}</span>`:''}</button>`}).join('')}</div></section>`).join('');
+  app.innerHTML=`<div class="bar"><div class="chips">${chips.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${state.filter===k}">${l}</button>`).join('')}</div>
+  <div class="chips"><span class="prog">${n} of ${S.length} explored</span>${n?'<button class="btn main" data-go="summary">See summary</button>':''}</div></div>${groups}`;
+}
+
+function caseView(id){
+  const s=S.find(x=>x[0]===id);if(!s)return menu();
+  const [,th,title,q,scene,v,opts,law,tip,refl,twist]=s;const i=S.indexOf(s);
+  app.innerHTML=`<button class="back" data-go="">← All situations</button>
+  <div class="scene"><div><p class="small">${TH[th]} · Situation ${i+1} of ${S.length}</p><h2>${title}</h2><p class="q">${q}</p></div><p class="txt">${scene}</p></div>
+  <div class="voices">${['hr','rep','mg'].map(k=>{const [nm,say,int]=v[k];return `<div class="v" style="--c:${P[k][1]}"><div class="who"><i>${k==='hr'?'HR':k==='rep'?'ER':'M'}</i><div><b>${nm}</b><span>${P[k][0]}</span></div></div><blockquote>“${say}”</blockquote><ul>${int.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}).join('')}</div>
+  <div class="ask"><h3>As the leader, how would you handle this conflict, and how would you involve the parties?</h3>
+  <div class="opts">${opts.map((o,j)=>`<button class="opt" data-o="${j}" aria-pressed="false"><span class="k">${'ABCD'[j]}</span><span>${o[1]}</span></button>`).join('')}</div>
+  <div class="own"><label for="ownTxt">Or write your own approach</label><textarea id="ownTxt" placeholder="What would you do first, who would you talk to, and what would you say?"></textarea>
+  <div class="row"><label for="ownStyle" class="small">My approach is mostly</label><select id="ownStyle">${Object.keys(ST).map(k=>`<option>${k}</option>`).join('')}</select><button class="btn" id="ownGo">Get feedback</button></div></div></div>
+  <div id="fb"></div>
+  <section class="disc" aria-labelledby="dh"><h3 id="dh">Discuss it with one of the parties</h3>
+  <p>Choose who Claude should play. They will challenge you in role, help you compare the possible responses and think through who is affected. Explain what you would do and why.</p>
+  <div class="roles" id="roles"></div>
+  <div class="chat" id="chat" hidden>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="starters" id="starters"></div>
+    <div class="send"><textarea id="dIn" aria-label="Your message" placeholder="Write your answer or question… (Enter to send, Shift+Enter for a new line)"></textarea><button class="btn main" id="dSend">Send</button></div>
+    <div class="row"><button class="btn" id="dCoach">Step out of role: give me coaching feedback</button><button class="btn" id="dReset">Restart conversation</button></div>
+  </div>
+  <p class="small dnote" id="dNote"></p></section>`;
+  const fb=document.getElementById('fb');
+  const tail=`<div class="note"><h4>Formal requirements</h4><p>${law}</p></div><div class="note"><h4>Communication tip</h4><p>${tip}</p></div>
+    <div class="next"><div class="box"><h4>Reflect</h4><p>${refl}</p></div><div class="box tw"><h4>Complication</h4><p>${twist}</p><p class="small" style="color:#fff">Discuss: what would you do now, and who do you need to talk to first?</p></div></div>
+    <div class="nav">${i+1<S.length?`<button class="btn main" data-go="${S[i+1][0]}">Next situation →</button>`:''}<button class="btn" data-go="">All situations</button><button class="btn" data-go="summary">Summary</button></div>`;
+  const meter=e=>{const m=e<0?'var(--hr)':e>0?'var(--rep)':'var(--soft)';return `<div class="meter" style="--m:${m}">${[-2,-1,0,1,2].map(x=>`<span class="${x===e?'on':''}"></span>`).join('')}</div><div class="ml"><span>Likely to calm</span><span>Likely to escalate</span></div>`};
+  app.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    app.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const o=opts[+b.dataset.o];
+    state.done[id]={style:o[0],pick:'ABCD'[+b.dataset.o]};save();
+    fb.innerHTML=`<div class="fb"><h3>Option ${'ABCD'[+b.dataset.o]}: ${o[0]}</h3>${meter(o[2])}
+      <div class="two"><div><h4>What works</h4><p>${o[3]}</p></div><div><h4>Risks</h4><p>${o[4]}</p></div></div>
+      <h4 style="margin:0 0 4px;font-size:15px">How the parties would probably react</h4>
+      <div class="react">${['hr','rep','mg'].map((k,j)=>`<div style="--c:${P[k][1]}"><b>${P[k][0]}</b>${o[5][j]}</div>`).join('')}</div>${tail}</div>`;
+    fb.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  }));
+  document.getElementById('ownGo').addEventListener('click',()=>{
+    const t=document.getElementById('ownTxt').value.trim(),st=document.getElementById('ownStyle').value;
+    if(!t){document.getElementById('ownTxt').focus();return}
+    app.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+    state.done[id]={style:st,pick:'own',text:t};save();
+    fb.innerHTML=`<div class="fb"><h3>Your own approach</h3><p class="small">Your answer: ${esc(t)}</p><p><b>${st}.</b> ${ST[st]}</p>
+      <div class="note"><h4>Check your answer against these questions</h4><ol class="check">${CHECK.map(c=>`<li>${c}</li>`).join('')}</ol></div>
+      <div class="note"><h4>The three perspectives to weigh</h4><div class="react">${['hr','rep','mg'].map(k=>`<div style="--c:${P[k][1]}"><b>${P[k][0]}</b>${v[k][2].join(', ')}</div>`).join('')}</div></div>${tail}</div>`;
+    fb.scrollIntoView({behavior:'auto'});
+  });
+  disc(s);
+  window.scrollTo(0,0);
+}
+
+function summary(){
+  const d=Object.entries(state.done);
+  if(!d.length){app.innerHTML=`<button class="back" data-go="">← All situations</button><div class="sum"><h2>Your summary</h2><p class="empty">You haven’t explored any situations yet.</p></div>`;return}
+  const c={};Object.keys(ST).forEach(k=>c[k]=0);d.forEach(([,x])=>c[x.style]++);
+  const max=Math.max(...Object.values(c)),top=Object.keys(c).filter(k=>c[k]===max);
+  app.innerHTML=`<button class="back" data-go="">← All situations</button><div class="sum"><h2>Your conflict-handling profile</h2>
+  <p>You explored ${d.length} of ${S.length} situations. Your most frequent approach: <b>${top.join(' and ')}</b>.</p>
+  <div class="tally">${Object.entries(c).map(([k,n])=>`<div class="tr"><span>${k}</span><span class="t"><span class="b" style="display:block;width:${n/max*100}%"></span></span><span>${n}</span></div>`).join('')}</div>
+  ${top.map(k=>`<p><b>${k}:</b> ${ST[k]}</p>`).join('')}
+  <h3 style="font-size:22px;margin:24px 0 12px">Your choices</h3>
+  <div class="list">${d.map(([id,x])=>{const s=S.find(y=>y[0]===id);return `<div class="li"><b>${s[2]}</b><span>${x.pick==='own'?'Own answer: '+esc(x.text):'Option '+x.pick}, ${x.style}</span></div>`}).join('')}</div>
+  <div class="box"><h4>Your next step</h4><p style="margin:0">Pick one situation that resembles your own workplace. Within the next month, try one concrete action from it, for example making decision rights visible, or telling your team what you know, what you don’t know and when they will hear more.</p></div>
+  <div class="nav"><button class="btn" data-go="">All situations</button><button class="btn" id="reset">Start over</button></div></div>`;
+  document.getElementById('reset').addEventListener('click',()=>{state.done={};save();location.hash='';route()});
+}
+
+function disc(s){
+  const [id,th,title,q,scene,v,opts,law]=s;
+  const R={hr:[v.hr[0],'HR',P.hr[1]],rep:[v.rep[0],'Employee representative',P.rep[1]],mg:[v.mg[0],'Management',P.mg[1]],emp:[AFF[id][0]+', '+AFF[id][1],'Affected employee','var(--soft)']};
+  const $=x=>document.getElementById(x);
+  const rolesEl=$('roles'),chat=$('chat'),log=$('log'),inp=$('dIn'),note=$('dNote'),send=$('dSend');
+  let sample=null,role=null,msgs=[],busy=false,ctrl=null;
+  rolesEl.innerHTML=Object.entries(R).map(([k,r])=>`<button class="role" data-r="${k}" style="--c:${r[2]}" aria-pressed="false" disabled><i></i><span>${r[0]} <span class="small">(${r[1]})</span></span></button>`).join('');
+  note.textContent='Connecting to Claude…';
+  const starters=['Compare two of the options from your point of view. Which would you prefer, and why?','Who else would be affected by this, and how?','What would you need from me to accept a decision you don’t agree with?','What am I overlooking?'];
+  $('starters').innerHTML=starters.map(t=>`<button>${t}</button>`).concat('<button data-mine>Here is what I would do: …</button>').join('');
+  sp.then(sm=>{
+    if(!document.body.contains(rolesEl))return;
+    if(!sm){note.textContent='The discussion works when the page is opened in Claude. The rest of the exercise works as normal.';return}
+    sample=sm;note.textContent='Claude plays the role. Answers are generated, so treat them as a sparring partner, not as advice.';
+    rolesEl.querySelectorAll('.role').forEach(b=>b.disabled=false);
+  });
+  function instr(){
+    const [nm,rl]=R[role];const d=state.done[id];
+    const others=['hr','rep','mg'].map(k=>`- ${v[k][0]} (${P[k][0]}): "${v[k][1]}" Interests: ${v[k][2].join('; ')}.`).join('\n');
+    const own=role==='emp'?`You are ${AFF[id][0]}, ${AFF[id][1]}, one of the employees directly affected. You speak from your own everyday experience, worries and hopes, not from a formal role.`:`You are ${nm}, representing ${rl}. Your view: "${v[role][1]}" Your interests: ${v[role][2].join('; ')}.`;
+    const chosen=d?(d.pick==='own'?`The attendee wrote their own approach: "${d.text}" (they call it ${d.style}).`:`The attendee chose option ${d.pick}: ${opts['ABCD'.indexOf(d.pick)][1]}`):'The attendee has not chosen an option yet.';
+    return `You are taking part in a debrief exercise on a leadership course. The attendee plays the leader. You role-play one of the parties so the attendee can practise discussing a conflict about how work is organized.
+
+SITUATION: ${title} (theme: ${TH[th]})
+${scene}
+An employee asks: ${q}
+
+YOUR ROLE: ${own}
+
+THE THREE PERSPECTIVES IN THE CASE:
+${others}
+
+POSSIBLE RESPONSES THE LEADER IS CONSIDERING:
+${opts.map((o,j)=>`${'ABCD'[j]}) ${o[1]}`).join('\n')}
+${chosen}
+Formal note: ${law}
+
+HOW TO BEHAVE:
+- Stay in character and speak as you would in a real meeting: credible, reasonable and with your own interests. You are not a villain.
+- Keep each reply short: 50 to 120 words, plain text, no headings or bullet lists.
+- Your purpose is to make the leader think. In every reply, ask exactly one probing question that helps them compare possible responses, consider who is affected (employees, other teams, HR, employee representatives, management, customers or users), or explain concretely what they would do, who they would involve and how they would communicate it.
+- Push back when their answer ignores your interests or other people who are affected. Acknowledge it honestly when they address them.
+- Do not give them the answer or lecture. Do not give legal advice; refer only in general terms to rules and agreements.
+- Reply in the language the attendee writes in.
+- If a message starts with [COACH], step out of your role and give brief, kind coaching feedback as a neutral facilitator (up to 150 words): what the leader did well, which interests or affected people they overlooked, how their approach compares with the other possible responses, and one concrete suggestion. Then offer to continue the role-play.`;
+  }
+  function bubble(kind,text,coach){const b=document.createElement('div');b.className='msg '+kind+(coach?' coach':'');if(kind==='ai'){b.style.setProperty('--c',R[role][2]);const h=document.createElement('b');h.textContent=coach?'Facilitator (out of role)':R[role][0];b.append(h)}const t=document.createElement('span');t.textContent=text;b.append(t);log.append(b);log.scrollTop=log.scrollHeight;return t}
+  async function ask(content,show){
+    if(busy||!sample||!role)return;busy=true;send.disabled=true;
+    const coach=content.startsWith('[COACH]');
+    msgs.push({role:'user',content});if(show)bubble('me',show);
+    const out=bubble('ai','Thinking…',coach);ctrl=new AbortController();
+    try{
+      const r=await sample(msgs.map((m,i)=>({role:m.role,content:i===0?instr()+'\n\n---\n'+m.content:m.content})),{cache:false,signal:ctrl.signal,onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight}});
+      out.textContent=r.text;msgs.push({role:'assistant',content:r.text});
+    }catch(e){
+      msgs.pop();
+      if(e&&e.code==='not_granted'){chat.hidden=true;note.textContent='Claude was not allowed for this page, so the discussion is turned off. The rest works as normal.';rolesEl.querySelectorAll('.role').forEach(b=>b.disabled=true)}
+      else out.textContent=e&&e.code==='rate_limited'?'Too many requests right now. Wait a minute and try again.':(e&&e.text)||'Something went wrong. Please try again.';
+    }
+    busy=false;send.disabled=false;
+  }
+  function start(k){
+    if(ctrl)ctrl.abort();busy=false;send.disabled=false;
+    role=k;msgs=[];log.innerHTML='';chat.hidden=false;
+    rolesEl.querySelectorAll('.role').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k));
+    ask('(The leader has just joined the conversation. Open in character: in 2 to 3 sentences, state your main concern about the situation and ask the leader one question about what they intend to do.)',null);
+  }
+  rolesEl.addEventListener('click',e=>{const b=e.target.closest('.role');if(b&&!b.disabled)start(b.dataset.r)});
+  const go=()=>{const t=inp.value.trim();if(!t||busy)return;inp.value='';ask(t,t)};
+  send.addEventListener('click',go);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go()}});
+  $('starters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-mine')){inp.value='Here is what I would do: ';inp.focus();return}ask(b.textContent,b.textContent)});
+  $('dCoach').addEventListener('click',()=>ask('[COACH] Step out of role now and give me coaching feedback on how I have handled this conversation so far.','Step out of role: give me coaching feedback'));
+  $('dReset').addEventListener('click',()=>role&&start(role));
+}
+
+function route(){const h=location.hash.slice(1);if(h==='summary')summary();else if(h)caseView(h);else menu()}
+app.addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');if(f){state.filter=f.dataset.f;menu();return}
+  const g=e.target.closest('[data-go]');if(g){const t=g.dataset.go;if(('#'+t)===location.hash||(t===''&&!location.hash))route();else location.hash=t;if(t==='')window.scrollTo(0,0)}
+});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
